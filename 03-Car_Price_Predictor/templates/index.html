@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Car Price Predictor</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body
+    class="min-h-screen bg-gradient-to-br from-blue-100 via-slate-100 to-indigo-100 flex items-center justify-center p-6"
+  >
+    <div class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl">
+      <div class="bg-blue-600 text-white p-8 text-center">
+        <h1 class="text-4xl font-bold">🚗 Car Price Predictor</h1>
+      </div>
+
+      <form id="carForm" class="p-10 space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Company -->
+
+          <div>
+            <label>Company</label>
+
+            <select
+              id="company"
+              name="company"
+              class="w-full border rounded-xl p-3"
+            >
+              <option disabled selected>Select Company</option>
+
+              {% for company in companies %}
+
+              <option value="{{company}}">{{company}}</option>
+
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Model -->
+
+          <div>
+            <label>Model</label>
+
+            <select
+              id="car_model"
+              name="car_model"
+              disabled
+              class="w-full border rounded-xl p-3 bg-gray-100"
+            >
+              <option>Select Model</option>
+            </select>
+          </div>
+
+          <!-- Year -->
+
+          <div>
+            <label>Year</label>
+
+            <select
+              id="year"
+              name="year"
+              disabled
+              class="w-full border rounded-xl p-3 bg-gray-100"
+            >
+              <option>Select Year</option>
+
+              {% for y in year %}
+
+              <option value="{{y}}">{{y}}</option>
+
+              {% endfor %}
+            </select>
+          </div>
+
+          <!-- Fuel -->
+
+          <div>
+            <label>Fuel</label>
+
+            <select
+              id="fuel"
+              name="fuel"
+              disabled
+              class="w-full border rounded-xl p-3 bg-gray-100"
+            >
+              <option>Select Fuel</option>
+
+              {% for f in fuel_type %}
+
+              <option value="{{f}}">{{f}}</option>
+
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <!-- KM -->
+
+        <div>
+          <label>Kilometres Driven</label>
+
+          <input
+            id="kms"
+            name="kms"
+            type="number"
+            disabled
+            placeholder="Enter kilometres"
+            class="w-full border rounded-xl p-3"
+          />
+        </div>
+
+        <button
+          id="predictBtn"
+          disabled
+          type="submit"
+          class="w-full bg-gray-400 text-white font-bold py-4 rounded-xl"
+        >
+          Predict Price
+        </button>
+      </form>
+
+      <h2 id="result" class="text-center text-xl text-green-600 pb-5"></h2>
+    </div>
+
+    <script>
+      const cars = {{ car_data | tojson }};
+      let company=document.getElementById("company");
+      let model=document.getElementById("car_model");
+      let year=document.getElementById("year");
+      let fuel=document.getElementById("fuel");
+      let kms=document.getElementById("kms");
+      let btn=document.getElementById("predictBtn");
+
+      // company
+      company.onchange=function(){
+        model.innerHTML="";
+        cars.filter(c=>c.company==company.value).forEach(c=>{
+          let op=document.createElement("option");
+          op.value=c.name;
+          op.text=c.name;
+          model.appendChild(op);
+        });
+        model.disabled=false;
+      };
+
+      // model
+      model.onchange=function(){
+      year.disabled=false;
+      };
+
+      // year
+      year.onchange=function(){
+        fuel.disabled=false;
+      };
+
+      // fuel
+      fuel.onchange=function(){
+        kms.disabled=false;
+        checkBtn();
+      };
+
+      // kms
+      kms.oninput=function(){
+        checkBtn();
+      };
+
+      function checkBtn(){
+        if(fuel.value && kms.value){
+          btn.disabled=false;
+          btn.classList.remove("bg-gray-400");
+          btn.classList.add("bg-blue-600");
+        }
+        else{
+          btn.disabled=true;
+        }
+      }
+
+      // submit
+      document.getElementById("carForm").onsubmit=function(e){
+        e.preventDefault();
+        let data=new FormData(this);
+        fetch("/predict",{ method:"POST",body:data })
+        .then(res=>res.json())
+        .then(data=>{
+          document.getElementById("result").innerHTML=
+          "Price: RS. "+data.price;
+        });
+      };
+    </script>
+  </body>
+</html>
