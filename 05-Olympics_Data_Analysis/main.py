@@ -7,6 +7,7 @@ regions_df = pd.read_csv("./Dataset/noc_regions.csv")
 
 
 df = preprocessor.preprocess(df, regions_df)
+st.sidebar.title("Olympics Data Analysis")
 user_menu = st.sidebar.radio(
     "Select an Option",
     (
@@ -19,5 +20,9 @@ user_menu = st.sidebar.radio(
 st.dataframe(df)
 
 if user_menu == "Medal Tally":
+    st.sidebar.header("Medal Tally")
+    years, country = helper.country_year_list(df)
+    selected_year = st.sidebar.selectbox("Select Year", years)
+    selected_country = st.sidebar.selectbox("Select Country", country)
     medal_tally = helper.medal_tally(df)
     st.dataframe(medal_tally)
