@@ -17,12 +17,19 @@ user_menu = st.sidebar.radio(
         "Athlete wise Analysis",
     ),
 )
-st.dataframe(df)
 
 if user_menu == "Medal Tally":
     st.sidebar.header("Medal Tally")
     years, country = helper.country_year_list(df)
     selected_year = st.sidebar.selectbox("Select Year", years)
     selected_country = st.sidebar.selectbox("Select Country", country)
-    medal_tally = helper.medal_tally(df)
-    st.dataframe(medal_tally)
+    medal_tally = helper.fetch_model_tally(df, selected_year, selected_country)
+    if selected_year == "Overall" and selected_country == "Overall":
+        st.title("Overall Tally")
+    elif selected_country == "Overall":
+        st.title(f"Medal Tally in {selected_year} Olympics")
+    elif selected_year == "Overall":
+        st.title(f"{selected_country} overall performance")
+    else:
+        st.title(f"{selected_country} performance in {selected_year} Olympics")
+    st.table(medal_tally)
