@@ -33,3 +33,33 @@ if user_menu == "Medal Tally":
     else:
         st.title(f"{selected_country} performance in {selected_year} Olympics")
     st.table(medal_tally)
+
+if user_menu == "Overall Analysis":
+    editions = df["Year"].unique().shape[0] - 1
+    cities = df["City"].unique().shape[0]
+    sports = df["Sport"].unique().shape[0]
+    events = df["Event"].unique().shape[0]
+    athletes = df["Name"].unique().shape[0]
+    regions = df["region"].unique().shape[0]
+
+    st.title("Top Statistics")
+    col1, col2, col3 = st.columns(3)
+    with col1:
+        st.subheader("Editions")
+        st.text(editions)
+    with col2:
+        st.subheader("Hosts")
+        st.text(cities)
+    with col3:
+        st.subheader("Sports")
+        st.text(sports)
+    col4, col5, col6 = st.columns(3)
+    with col4:
+        st.subheader("Events")
+        st.text(events)
+    with col5:
+        st.subheader("Athletes")
+        st.text(athletes)
+    with col6:
+        st.subheader("Countries")
+        st.text(regions)
