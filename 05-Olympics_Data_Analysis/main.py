@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import preprocessor, helper
+import plotly.express as px
 
 df = pd.read_csv("./Dataset/athlete_events.csv")
 regions_df = pd.read_csv("./Dataset/noc_regions.csv")
@@ -63,3 +64,7 @@ if user_menu == "Overall Analysis":
     with col6:
         st.subheader("Countries")
         st.text(regions)
+    nations_over_time = helper.participating_nations_over_time(df)
+    fig = px.line(nations_over_time, x="Year", y="No of Countries")
+    st.title("Participating Nations over the year")
+    st.plotly_chart(fig)
