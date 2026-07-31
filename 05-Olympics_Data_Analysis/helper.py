@@ -69,11 +69,11 @@ def fetch_model_tally(df, year, country):
     return x
 
 
-def participating_nations_over_time(df):
+def data_over_time(df, col):
     nations_over_time = (
-        df.drop_duplicates(["Year", "region"])["Year"]
+        df.drop_duplicates(["Year", col])["Year"]
         .value_counts()
-        .reset_index(name="Countries")
+        .reset_index(name=col)
         .sort_values("Year")
     )
     nations_over_time.rename(columns={"Countries": "No of Countries"}, inplace=True)

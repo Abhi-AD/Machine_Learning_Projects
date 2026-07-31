@@ -64,7 +64,31 @@ if user_menu == "Overall Analysis":
     with col6:
         st.subheader("Countries")
         st.text(regions)
-    nations_over_time = helper.participating_nations_over_time(df)
-    fig = px.line(nations_over_time, x="Year", y="No of Countries")
+
+    nations_over_time = helper.data_over_time(df, "region")
+    fig = px.line(
+        nations_over_time,
+        x="Year",
+        y="region",
+        labels={"Year": "Olympic Year", "region": "Number of Participating Nations"},
+    )
     st.title("Participating Nations over the year")
+    st.plotly_chart(fig)
+    event_over_time = helper.data_over_time(df, "Event")
+    fig = px.line(
+        event_over_time,
+        x="Year",
+        y="Event",
+        labels={"Year": "Olympic Year", "Event": "Number of Events"},
+    )
+    st.title("Event over the year")
+    st.plotly_chart(fig)
+    athletes_over_time = helper.data_over_time(df, "Name")
+    fig = px.line(
+        athletes_over_time,
+        x="Year",
+        y="Name",
+        labels={"Year": "Olympic Year", "Name": "Number of Athletes"},
+    )
+    st.title("Name over the year")
     st.plotly_chart(fig)
