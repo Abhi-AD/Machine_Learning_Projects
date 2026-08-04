@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 import preprocessor, helper
 import plotly.express as px
+import matplotlib.pyplot as plt
+import seaborn as sns
 
 df = pd.read_csv("./Dataset/athlete_events.csv")
 regions_df = pd.read_csv("./Dataset/noc_regions.csv")
@@ -92,3 +94,14 @@ if user_menu == "Overall Analysis":
     )
     st.title("Name over the year")
     st.plotly_chart(fig)
+
+    st.title("No. of Events over time(Every Sport)")
+    fig, ax = plt.subplots(figsize=(20, 20))
+    x = df.drop_duplicates(["Year", "Sport", "Event"])
+    ax = sns.heatmap(
+        x.pivot_table(index="Sport", columns="Year", values="Event", aggfunc="count")
+        .fillna(0)
+        .astype("int"),
+        annot=True,
+    )
+    st.pyplot(fig)
