@@ -78,3 +78,19 @@ def data_over_time(df, col):
     )
     nations_over_time.rename(columns={"Countries": "No of Countries"}, inplace=True)
     return nations_over_time
+
+
+def most_successful(df, sport):
+    temp_df = df.dropna(subset=["Medal"])
+    if sport != "Overall":
+        temp_df = temp_df[temp_df["Sport"] == sport]
+    x = (
+        temp_df["Name"]
+        .value_counts()
+        .reset_index()
+        .merge(df, on="Name", how="left")[["Name", "count", "Sport", "region"]]
+        .drop_duplicates()
+        .head(15)
+    )
+    x = x.rename(columns={"count": "Medals"})
+    return x
