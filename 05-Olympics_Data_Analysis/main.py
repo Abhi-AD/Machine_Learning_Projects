@@ -131,9 +131,12 @@ if user_menu == "Country-wise Analysis":
 
     st.title(f"{selected_country}   Excels in the following sports")
     pt = helper.country_event_heatmap(df, selected_country)
-    fig, ax = plt.subplots(figsize=(20, 20))
-    ax = sns.heatmap(
-        pt,
-        annot=True,
-    )
-    st.pyplot(fig)
+    if pt.empty:
+        st.error(f"No medal data found for {selected_country}")
+    else:
+        fig, ax = plt.subplots(figsize=(20, 20))
+        ax = sns.heatmap(
+            pt,
+            annot=True,
+        )
+        st.pyplot(fig)

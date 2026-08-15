@@ -114,5 +114,5 @@ def country_event_heatmap(df, country):
     new_df = temp_df[temp_df["region"] == country]
     pt = new_df.pivot_table(
         index="Sport", columns="Year", values="Medal", aggfunc="count"
-    ).fillna(0)
+    ).fillna(0) 
     return pt
