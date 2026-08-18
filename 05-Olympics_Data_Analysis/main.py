@@ -140,3 +140,7 @@ if user_menu == "Country-wise Analysis":
             annot=True,
         )
         st.pyplot(fig)
+
+    st.title(f"Top 10 athletes of {selected_country}")
+    top10_df = helper.most_successful_countrywise(df, selected_country)
+    st.table(top10_df)

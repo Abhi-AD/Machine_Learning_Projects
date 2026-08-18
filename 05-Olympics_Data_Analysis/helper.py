@@ -114,5 +114,21 @@ def country_event_heatmap(df, country):
     new_df = temp_df[temp_df["region"] == country]
     pt = new_df.pivot_table(
         index="Sport", columns="Year", values="Medal", aggfunc="count"
-    ).fillna(0) 
+    ).fillna(0)
     return pt
+
+
+def most_successful_countrywise(df, country):
+    temp_df = df.dropna(subset=["Medal"])
+    if country != "Overall":
+        temp_df = temp_df[temp_df["region"] == country]
+    x = (
+        temp_df["Name"]
+        .value_counts()
+        .reset_index()
+        .merge(df, on="Name", how="left")[["Name", "count", "Sport"]]
+        .drop_duplicates()
+        .head(15)
+    )
+    x = x.rename(columns={"count": "Medals"})
+    return x
