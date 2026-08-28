@@ -1,4 +1,5 @@
 import numpy as np
+import pandas as pd
 
 
 def medal_tally(df):
@@ -132,3 +133,13 @@ def most_successful_countrywise(df, country):
     )
     x = x.rename(columns={"count": "Medals"})
     return x
+
+
+def weight_v_height(df, sport):
+    athlete_df = df.drop_duplicates(subset=["Name", "region"])
+    athlete_df["Medal"] = athlete_df["Medal"].fillna("No Medal")
+    if sport != "Overall":
+        temp_df = athlete_df[athlete_df["Sport"] == sport]
+        return temp_df
+    else:
+        return athlete_df
