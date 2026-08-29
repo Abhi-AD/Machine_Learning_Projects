@@ -12,6 +12,10 @@ regions_df = pd.read_csv("./Dataset/noc_regions.csv")
 
 df = preprocessor.preprocess(df, regions_df)
 st.sidebar.title("Olympics Data Analysis")
+st.sidebar.image(
+    "https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2012/6/25/1340621219868/Olympic-data-008.jpg?width=465&dpr=1&s=none&crop=none",
+    width=250,
+)
 user_menu = st.sidebar.radio(
     "Select an Option",
     (
@@ -193,3 +197,8 @@ if user_menu == "Athlete wise Analysis":
         s=100,
     )
     st.pyplot(fig)
+
+    st.title("Men Vs Women Participation Over the Years")
+    final = helper.men_vs_women(df)
+    fig = px.line(final, x="Year", y=["Male", "Female"])
+    st.plotly_chart(fig)
