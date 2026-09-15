@@ -7,6 +7,12 @@ from dash import html
 from dash import dcc
 from dash.dependencies import Input, Output
 
+patients = pd.read_csv("Dataset/IndividualDetails.csv")
+total = patients.shape[0]
+active = patients[patients["current_status"] == "Hospitalized"].shape[0]
+recovered = patients[patients["current_status"] == "Recovered"].shape[0]
+deceased = patients[patients["current_status"] == "Deceased"].shape[0]
+
 external_scripts = ["https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"]
 app = dash.Dash(__name__, external_scripts=external_scripts)
 app.layout = html.Div(
@@ -54,7 +60,7 @@ app.layout = html.Div(
                                     ),
                                 ),
                                 html.P(
-                                    "664",
+                                    total,
                                     className=(
                                         "text-white "
                                         "text-xl sm:text-2xl "
@@ -81,7 +87,7 @@ app.layout = html.Div(
                                     ),
                                 ),
                                 html.P(
-                                    "634",
+                                    active,
                                     className=(
                                         "text-white "
                                         "text-xl sm:text-2xl "
@@ -108,7 +114,7 @@ app.layout = html.Div(
                                     ),
                                 ),
                                 html.P(
-                                    "18",
+                                    recovered,
                                     className=(
                                         "text-white "
                                         "text-xl sm:text-2xl "
@@ -135,7 +141,7 @@ app.layout = html.Div(
                                     ),
                                 ),
                                 html.P(
-                                    "11",
+                                    deceased,
                                     className=(
                                         "text-white "
                                         "text-xl sm:text-2xl "
